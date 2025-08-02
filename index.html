@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lilya wird 1!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+            background-color: #fdf6f0;
+            color: #4b3e2c;
+            text-align: center;
+        }
+        header {
+            padding: 30px 20px 10px;
+            font-size: 1.2em;
+        }
+        h1 {
+            font-size: 2.2em;
+            margin: 0;
+            color: #b2876f;
+        }
+        .countdown {
+            font-size: 1.5em;
+            margin: 15px 0;
+            color: #aa6c39;
+        }
+        .photo {
+            width: 90%;
+            max-width: 350px;
+            border-radius: 15px;
+            margin: 20px auto;
+        }
+        .content {
+            padding: 0 25px;
+            max-width: 600px;
+            margin: auto;
+            font-size: 1.1em;
+        }
+        .button {
+            display: inline-block;
+            margin: 20px 10px;
+            padding: 12px 25px;
+            background-color: #e8d8c3;
+            color: #4b3e2c;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>20.09.2025</div>
+        <h1>LILYA wird 1 Jahr alt</h1>
+    </header>
+
+    <img class="photo" src="Lilya1.jpg" alt="Lilya">
+    <div class="countdown" id="countdown">Lädt Countdown...</div>
+
+    <div class="content">
+        <p><strong>Liebe Gäste</strong></p>
+        <p>Unsere kleine Prinzessin wird 1 Jahr alt – und das möchten wir gerne gemeinsam mit euch feiern!</p>
+        <p>Kommt vorbei und verbringt mit uns einen schönen Tag voller Lächeln, Luftballons, Leckereien und lieber Gesellschaft.</p>
+        <p>Falls ihr über ein Geschenk nachdenkt, aber noch unsicher seid oder euch die Zeit sparen möchtet – hier ist ein kleiner Wunschzettel mit Ideen:</p>
+        <p>🔗 <a href="http://www.wishsite.de/wishlist/cxfd5vvt" target="_blank">Wunschzettel ansehen</a></p>
+        <p>📍 <strong>Köpenicker Landstraße 131</strong></p>
+        <p>🕒 <strong>20.09.2025 um 15:30 Uhr</strong></p>
+    </div>
+
+    <a href="https://wa.me/4917622382383" class="button" target="_blank">Teilnahme bestätigen</a>
+
+    <script>
+        const countdown = document.getElementById('countdown');
+        const targetDate = new Date("2025-09-20T15:30:00+02:00");
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                countdown.innerHTML = "🎉 Es ist soweit!";
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+            countdown.innerHTML = `⏳ Noch <strong>${days} Tage, ${hours} Stunden, ${minutes} Minuten</strong> bis zur Party!`;
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 60000);
+    </script>
+
+    <audio id="bg-music" loop>
+        <source src="fairy-lights.mp3" type="audio/mpeg">
+        Dein Browser unterstützt kein Audio.
+    </audio>
+    <button onclick="toggleMusic()" style="
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        padding: 10px 15px;
+        background-color: #f3e4d7;
+        border: none;
+        border-radius: 50px;
+        font-weight: bold;
+        color: #4b3e2c;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        cursor: pointer;
+    ">🔊 Musik</button>
+
+    <script>
+        const audio = document.getElementById('bg-music');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+            } else {
+                audio.play();
+            }
+            isPlaying = !isPlaying;
+        }
+    </script>
+</body>
+
+</html>
